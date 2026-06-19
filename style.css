@@ -1,138 +1,410 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f0f4f8;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f5f5;
+  color: #111;
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 60px 16px;
+  padding: 60px 20px;
 }
 
 .container {
-  background-color: #ffffff;
+  background: #fff;
   border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  padding: 32px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  padding: 36px 32px;
   width: 100%;
-  max-width: 480px;
+  max-width: 560px;
+}
+
+/* ── Title ───────────────────────────────────────────────────────────────── */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 28px;
 }
 
 h1 {
-  font-size: 1.6rem;
-  color: #1a202c;
-  margin-bottom: 24px;
-  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111;
 }
 
-/* --- Input row --- */
-.input-row {
+#quit-btn {
+  position: absolute;
+  right: 0;
+  padding: 6px 14px;
+  border: 1.5px solid #e5e5e5;
+  border-radius: 6px;
+  background: #fff;
+  color: #888;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+#quit-btn:hover {
+  border-color: #111;
+  color: #111;
+}
+
+/* ── Labels ──────────────────────────────────────────────────────────────── */
+label {
+  display: block;
+  font-size: 0.78rem;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+/* ── Username bar ────────────────────────────────────────────────────────── */
+#username-section {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+#username-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: #777;
+}
+
+#username-display strong { color: #111; }
+
+#username-change-btn {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 0.75rem;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.username-row { display: flex; gap: 8px; }
+
+#username-input {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1.5px solid #e5e5e5;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: #111;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+#username-input:focus { border-color: #111; }
+
+#username-save-btn {
+  padding: 9px 18px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+#username-save-btn:hover { background: #333; }
+
+/* ── Input section ───────────────────────────────────────────────────────── */
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+/* Task name row: input + Add button */
+.task-row {
   display: flex;
   gap: 8px;
-  margin-bottom: 24px;
 }
 
 #task-input {
   flex: 1;
-  padding: 10px 14px;
-  border: 1.5px solid #cbd5e0;
+  padding: 11px 14px;
+  border: 1.5px solid #e5e5e5;
   border-radius: 8px;
   font-size: 0.95rem;
-  color: #2d3748;
+  color: #111;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.15s;
 }
 
-#task-input:focus {
-  border-color: #4f8ef7;
-}
+#task-input::placeholder { color: #bbb; }
+#task-input:focus { border-color: #111; }
 
 #add-btn {
-  padding: 10px 18px;
-  background-color: #4f8ef7;
-  color: #ffffff;
+  padding: 11px 22px;
+  background: #111;
+  color: #fff;
   border: none;
   border-radius: 8px;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.2s;
+  white-space: nowrap;
+  transition: background 0.15s;
 }
 
-#add-btn:hover {
-  background-color: #3a7be0;
-}
+#add-btn:hover { background: #333; }
 
-/* --- Task list --- */
-#task-list {
-  list-style: none;
+/* Due date + Due time row */
+.datetime-row {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
+
+.field-group { flex: 1; display: flex; flex-direction: column; }
+
+#date-input,
+#time-input {
+  padding: 9px 12px;
+  border: 1.5px solid #e5e5e5;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: #111;
+  outline: none;
+  cursor: pointer;
+  width: 100%;
+  transition: border-color 0.15s;
+  background: #fff;
+}
+
+#date-input:focus,
+#time-input:focus { border-color: #111; }
+
+#date-error {
+  display: none;
+  font-size: 0.75rem;
+  color: #888;
+}
+
+/* ── List header ─────────────────────────────────────────────────────────── */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+#task-count {
+  font-size: 0.7rem;
+  color: #ccc;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#clear-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 0.7rem;
+  color: #ccc;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.15s;
+}
+
+#clear-btn:hover { color: #111; }
+
+/* ── Task list ───────────────────────────────────────────────────────────── */
+#task-list { list-style: none; }
 
 .task-item {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 14px;
-  background-color: #f7fafc;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 8px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f4f4f4;
   transition: opacity 0.2s;
 }
 
-.task-item.completed {
-  opacity: 0.55;
-}
+.task-item.completed { opacity: 0.4; }
 
-/* Checkbox */
 .task-item input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: #4f8ef7;
+  width: 15px;
+  height: 15px;
+  accent-color: #111;
   cursor: pointer;
   flex-shrink: 0;
 }
 
-/* Task text */
+/* ── Task body ───────────────────────────────────────────────────────────── */
+.task-body { flex: 1; min-width: 0; }
+
 .task-text {
-  flex: 1;
-  font-size: 0.95rem;
-  color: #2d3748;
+  font-size: 0.92rem;
+  color: #111;
   word-break: break-word;
+  line-height: 1.45;
 }
 
-.task-item.completed .task-text {
-  text-decoration: line-through;
-  color: #a0aec0;
+.task-item:not(.completed) .task-text { cursor: pointer; }
+.task-item:not(.completed) .task-text:hover { color: #555; }
+.task-item.completed .task-text { text-decoration: line-through; color: #aaa; cursor: default; }
+
+.task-edit-input {
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-bottom: 1.5px solid #111;
+  font-size: 0.92rem;
+  color: #111;
+  outline: none;
+  background: transparent;
 }
 
-/* Delete button */
+/* ── Meta column ─────────────────────────────────────────────────────────── */
+.task-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex-shrink: 0;
+  min-width: 155px;
+  text-align: right;
+}
+
+.created-label { font-size: 0.67rem; color: #d0d0d0; }
+.created-label::before { content: "Created: "; }
+
+.due-badge { font-size: 0.7rem; font-weight: 500; color: #999; }
+.due-badge::before { content: "Due: "; }
+
+.task-item:not(.completed) .due-badge { cursor: pointer; }
+.task-item:not(.completed) .due-badge:hover { color: #111; }
+
+.due-badge.due-upcoming { color: #666; }
+.due-badge.due-today    { color: #222; font-weight: 700; }
+.due-badge.due-overdue  { color: #111; font-weight: 700; text-decoration: underline; }
+
+.task-item.completed .due-badge { color: #ccc; cursor: default; }
+
+.completed-label { font-size: 0.67rem; color: #888; }
+.completed-label::before { content: "✓ "; }
+
+/* ── Due edit form ───────────────────────────────────────────────────────── */
+.due-edit-form { display: flex; flex-direction: column; gap: 5px; width: 100%; }
+
+.due-edit-input {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1.5px solid #e5e5e5;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  color: #111;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.15s;
+}
+
+.due-edit-input:focus { border-color: #111; }
+
+.due-edit-actions { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+
+.due-edit-error { flex: 1; font-size: 0.67rem; color: #888; }
+
+.due-edit-save,
+.due-edit-cancel {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  border: 1.5px solid #e5e5e5;
+  background: #fff;
+  color: #555;
+  transition: background 0.15s;
+}
+
+.due-edit-save { background: #111; border-color: #111; color: #fff; }
+.due-edit-save:hover { background: #333; }
+.due-edit-cancel:hover { background: #f5f5f5; }
+
+/* ── Delete button ───────────────────────────────────────────────────────── */
 .delete-btn {
   background: none;
   border: none;
-  color: #cbd5e0;
-  font-size: 1.1rem;
+  color: transparent;
+  font-size: 0.85rem;
   cursor: pointer;
-  padding: 2px 6px;
-  border-radius: 4px;
-  transition: color 0.2s;
+  padding: 2px 4px;
   flex-shrink: 0;
+  transition: color 0.15s;
 }
 
-.delete-btn:hover {
-  color: #e53e3e;
-}
+.task-item:hover .delete-btn { color: #ccc; }
+.delete-btn:hover { color: #111 !important; }
 
-/* --- Empty message --- */
+/* ── Empty message ───────────────────────────────────────────────────────── */
 #empty-message {
   text-align: center;
-  color: #a0aec0;
-  font-size: 0.9rem;
-  margin-top: 16px;
+  color: #ccc;
+  font-size: 0.85rem;
+  padding: 36px 0 8px;
 }
+
+/* ── Confirm modal ───────────────────────────────────────────────────────── */
+#confirm-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.15);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#confirm-modal {
+  background: #fff;
+  border-radius: 10px;
+  padding: 28px 24px 20px;
+  max-width: 340px;
+  width: 90%;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+}
+
+#confirm-message {
+  font-size: 0.9rem;
+  color: #111;
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+
+.confirm-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+#confirm-cancel-btn {
+  padding: 8px 16px;
+  border: 1.5px solid #e5e5e5;
+  border-radius: 6px;
+  background: #fff;
+  color: #555;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#confirm-cancel-btn:hover { background: #f5f5f5; }
+
+#confirm-ok-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #111;
+  color: #fff;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#confirm-ok-btn:hover { background: #333; }

@@ -1,28 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>To-Do List</title>
+    <title>My To-Do List</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="container">
-      <h1>To-Do List</h1>
+      <div class="page-header">
+        <h1>My To-Do List</h1>
+        <button id="quit-btn">Quitter</button>
+      </div>
 
-      <div class="input-row">
-        <input
-          type="text"
-          id="task-input"
-          placeholder="Add a new task..."
-          autocomplete="off"
-        />
-        <button id="add-btn">Add</button>
+      <div id="username-section">
+        <div id="username-display">
+          <span>Logged in as <strong id="username-value"></strong></span>
+          <button id="username-change-btn">Change</button>
+        </div>
+        <div id="username-form">
+          <label for="username-input">Your name</label>
+          <div class="username-row">
+            <input type="text" id="username-input" placeholder="Enter your name…" autocomplete="off" />
+            <button id="username-save-btn">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-section">
+        <div class="task-row">
+          <input type="text" id="task-input" placeholder="Add a new task…" autocomplete="off" />
+          <button id="add-btn">Add</button>
+        </div>
+        <div class="datetime-row">
+          <div class="field-group">
+            <label for="date-input">Due date</label>
+            <input type="date" id="date-input" />
+          </div>
+          <div class="field-group">
+            <label for="time-input">Due time (optional)</label>
+            <input type="time" id="time-input" />
+          </div>
+        </div>
+        <span id="date-error"></span>
+      </div>
+
+      <div class="list-header">
+        <span id="task-count"></span>
+        <button id="clear-btn">Clear all</button>
       </div>
 
       <ul id="task-list"></ul>
-
       <p id="empty-message">No tasks yet. Add one above!</p>
+    </div>
+
+    <div id="confirm-overlay">
+      <div id="confirm-modal">
+        <p id="confirm-message"></p>
+        <div class="confirm-actions">
+          <button id="confirm-cancel-btn">Cancel</button>
+          <button id="confirm-ok-btn">Confirm</button>
+        </div>
+      </div>
     </div>
 
     <script src="script.js"></script>
